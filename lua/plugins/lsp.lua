@@ -1,23 +1,28 @@
 return {
-  -- Provides configurations for language servers
-  {
-    'neovim/nvim-lspconfig',
-  },
-  
-  -- Installs and manages language servers
-  {
-    'mason-org/mason.nvim',
-    opts = {}
-  },
+	{
+		"mason-org/mason-lspconfig.nvim",
+		dependencies = {
+			{ "mason-org/mason.nvim", opts = {} },
+			"neovim/nvim-lspconfig",
+		},
+		opts = {
+			ensure_installed = {
+				"lua_ls",
+				"basedpyright",
+			},
+		},
+	},
 
-  -- Connects Mason to Neovim's native LSP client
-  {
-    'mason-org/mason-lspconfig.nvim',
-    opts = {
-      ensure_installed = {
-        'lua_ls',
-        'basedpyright',
-      }
-    }
-  }
+	{
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		dependencies = { "mason-org/mason.nvim" },
+		event = "VeryLazy",
+		opts = {
+			ensure_installed = {
+				"stylua",
+				"prettierd",
+				"ruff",
+			},
+		},
+	},
 }
