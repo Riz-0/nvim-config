@@ -6,6 +6,7 @@ Welcome to my personal Neovim configuration! This project serves as my configura
 - [Neovim](https://neovim.io/) (v0.11+)
 - `git`
 - `nodejs` & `npm` (required by Mason)
+- `tree-sitter-cli` (required by nvim-treesitter)
 
 ## Installation
 
